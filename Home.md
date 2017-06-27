@@ -4,11 +4,12 @@
 
 Microservice architecture, basic glued boilerplate app consists of:
 
-- db/fs connectors
-- authentication/authorization layer
-- security middleware (csrf, xss, etc.)
-- caching middleware
-- json schema tools (validation, ui generartion)
+- security, performance and monitoring middleware
+- json schema based api validation and trivial ui generartion
+- database & protocol connectors
+- file/object storage controllers
+- unified tagging controller
+- rbac authorization
 
 Everything else revolves around APIs.
 
