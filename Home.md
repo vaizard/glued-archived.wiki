@@ -19,6 +19,13 @@ Everything else revolves around APIs.
   - https://www.xaprb.com/blog/2006/08/16/how-to-build-role-based-access-control-in-sql/
   - https://www.xaprb.com/blog/2006/08/18/role-based-access-control-in-sql-part-2/
 
+Privileges stacking
+
+- Deny everything
+- Allow action X to role (self, user, group, ..) Y1 on object Z
+- Deny action  X to role Y2 on object Z if negative privilege (all Y1-Y2={friends except john) can X=read Z=post 123)
+
+
 ## Microservices
 
 ### Stor
