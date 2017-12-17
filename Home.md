@@ -28,7 +28,7 @@ Privileges stacking
 Glued's user interface is built by asking the database “what can this user do here?".
 
 - simplicity: RBAC tells the website what the user should see in a **single query**. 
-- separation: Information what i.e. an "admin" user can in a script, or what groups have what privileges isn't stored in the code, but in the database. Instead, the code asks for permission to do what it needs (i.e. delete the message) and lets the privilege system decide.
+- separation: Information what i.e. an "admin" user can in a script, or what groups have what privileges isn't stored in the code, but in the database. Instead, the **code asks for permission to do what it needs** (i.e. delete a message) and lets the privilege system decide. This is similar to keeping styling out of html and keeping it in css. We don't want any privileges in code, it makes changes to access rights very complicated with growing project size.
 - scalability: Complexity and speed should remain virtually constant, independent on database size.
 
 
