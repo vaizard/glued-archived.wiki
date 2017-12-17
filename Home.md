@@ -25,6 +25,23 @@ Privileges stacking
 - Allow action X to role (self, user, group, ..) Y1 on object Z
 - Deny action  X to role Y2 on object Z if negative privilege (all Y1-Y2={friends except john) can X=read Z=post 123)
 
+Glued's user interface is built by asking the database “what can this user do here?".
+
+- simplicity: RBAC tells the website what the user should see in a **single query**. 
+- separation: Information what i.e. an "admin" user can in a script, or what groups have what privileges isn't stored in the code, but in the database. Instead, the code asks for permission to do what it needs (i.e. delete the message) and lets the privilege system decide.
+- scalability: Complexity and speed should remain virtually constant, independent on database size.
+
+
+Core features:
+
+- Users are defined individually.
+- Users can belong to one or several roles.
+- Roles can be granted permissions to take actions.
+- Privileges can be defined on individual objects, as well as classes and collections of objects.
+- Built-in defaults handle nearly every privilege, and ACL entries are only needed to override or enhance the defaults.
+- Actions aren’t static; I can define whatever actions I need. The system contains definitions of actions, as well as defining what types of objects they apply to.
+
+
 
 ## Microservices
 
