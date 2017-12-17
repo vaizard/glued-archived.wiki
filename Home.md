@@ -41,7 +41,11 @@ Core features:
 - Built-in defaults handle nearly every privilege, and ACL entries are only needed to override or enhance the defaults.
 - Actions aren’t static; I can define whatever actions I need. The system contains definitions of actions, as well as defining what types of objects they apply to.
 
+Privileges:
 
+- row level privileges - actions identified by table name + row id (read, update, delete)
+- table level privileges - actions identified by table name (read all rows, add a row)
+- app privileges - actions outside the mysql (i.e. display menu link/return code on the target url)
 
 ## Microservices
 
