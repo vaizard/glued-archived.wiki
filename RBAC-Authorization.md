@@ -21,9 +21,12 @@ Glued's user interface is built by asking the database “what can this user do 
 - Built-in defaults handle nearly every privilege, and ACL entries are only needed to override or enhance the defaults.
 - Actions aren’t static; We can define whatever actions we need. The system contains definitions of actions, as well as defining what types of objects they apply to.
 
-## Groups
+## Groups and roles
 
-- Groups are static (hard-coded).
+- Most people think of groups and roles as the same thing, but they’re not quite the same in this system. Special types of roles can be defined, which are not directly related to groups. For example, because a user of a website usually needs special privileges to "itself," there’s a special "self" role that grants a user rights to do things to itself that it doesn’t have to any other user. 
+- Roles aren’t static, you can define more roles if you want. Actually, anything you can deduce about the relationship between a user and an object is a candidate for a role, should you need it. For example, if your system records who creates each row, you could implement a "creator" role. If your schema tracks who supervises employees, you could have a "supervisor" role.
+- Groups are subsets of roles, which is why they are often a convenient way to implement a role. You can implement the "supervisor" role by looking at data to determine if the user is in a supervisory relationship to the object, or you can just add all supervisors to the "supervisor" group. The latter approach is a bit coarser, because it would allow a user to act as a supervisor on a user she doesn’t actually supervise, but you gain simplicity and speed. On the other hand adding everyone to the “self” group would accomplish nothing.
+- Groups are static (hard-coded) in this system.
 - There is a "root" group which always has permission to do everything.
 - There are no primary and secondary groups; all group memberships are equal.
 
@@ -32,9 +35,12 @@ Glued's user interface is built by asking the database “what can this user do 
 We define
 
 - **row level privileges** - actions identified by table name + row id (read, update, delete)
-  - Every row is owned by both a user and a group (c_owner, c_group columns), basic read-write-delete privileges can be granted to the row's owner, to its group-owner, or th others, just as in UNIX (c_unixperms column).
- 
+  - Every row is owned by both a user and a group (c_owner, c_group columns)
+  - Basic read-write-delete privileges can be granted to the row's owner, to its group-owner, or 'others', just as in UNIX (c_unixperms column)
+  - Privileges can also be granted on all rows in a given table. Not the row itself, not the table itself, but all rows in the table. (TODO where)
+  - Privileges can also be granted to an arbitrary group, which can be a different group than the object’s owner group. (TODO how?)
 - **table level privileges** - actions identified by table name (read all rows, add a row)
+  - Defined in t_.... TODO
 - **code privileges** - actions outside the mysql (i.e. display menu link/return code on the target url)
 
 Some actions work with several tables (i.e. a commit into two tables with data bound by a join). If this is the case ....... TODO
@@ -42,6 +48,8 @@ Some actions work with several tables (i.e. a commit into two tables with data b
 ### Gotcha's
 
 - Users and ACL entries are objects just like any other, because they’re stored as rows in the database, and thus subject to privileges too.
+- Privileges can be contingent on external factors, such as an object’s status.
+  - Statuses are defined in ...
 
 ### Privileges stacking
 
