@@ -15,21 +15,33 @@ Glued's user interface is built by asking the database “what can this user do 
 ## Glued RBAC's core features
 
 - Users are defined individually.
-- Users can belong to one or several roles.
+- Users can belong to one or several roles, and to one or several groups.
 - Roles can be granted permissions to take actions.
-- Privileges can be defined on individual objects, as well as classes and collections of objects.
+- Privileges can be defined on individual objects (rows), as well as classes (code) and collections of objects (tables).
 - Built-in defaults handle nearly every privilege, and ACL entries are only needed to override or enhance the defaults.
-- Actions aren’t static; I can define whatever actions I need. The system contains definitions of actions, as well as defining what types of objects they apply to.
+- Actions aren’t static; We can define whatever actions we need. The system contains definitions of actions, as well as defining what types of objects they apply to.
+
+## Groups
+
+- Groups are static (hard-coded).
+- There is a "root" group which always has permission to do everything.
+- There are no primary and secondary groups; all group memberships are equal.
 
 ## Privileges
 
 We define
 
-- row level privileges - actions identified by table name + row id (read, update, delete)
-- table level privileges - actions identified by table name (read all rows, add a row)
-- code privileges - actions outside the mysql (i.e. display menu link/return code on the target url)
+- **row level privileges** - actions identified by table name + row id (read, update, delete)
+  - Every row is owned by both a user and a group (c_owner, c_group columns), basic read-write-delete privileges can be granted to the row's owner, to its group-owner, or th others, just as in UNIX (c_unixperms column).
+ 
+- **table level privileges** - actions identified by table name (read all rows, add a row)
+- **code privileges** - actions outside the mysql (i.e. display menu link/return code on the target url)
 
-Some actions work with several tables (i.e. a commit into two tables with data bound by a join). If this is the case .......
+Some actions work with several tables (i.e. a commit into two tables with data bound by a join). If this is the case ....... TODO
+
+### Gotcha's
+
+- Users and ACL entries are objects just like any other, because they’re stored as rows in the database, and thus subject to privileges too.
 
 ### Privileges stacking
 
