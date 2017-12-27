@@ -57,3 +57,10 @@ Some actions work with several tables (i.e. a commit into two tables with data b
 - Allow action X to role (self, user, group, ..) Y1 on object Z
 - Deny action  X to role Y2 on object Z if negative privilege (all Y1-Y2={friends except john) can X=read Z=post 123)
 
+### Privs overview (do we need this?)
+
+To determine whether a user can take an action you need
+    The user’s ID and group memberships.
+    The type and identity of the thing in question. Since this article deals only with objects, you need to know the table it lives in, and its c_uid.
+    The desired action (read, write, delete).
+
