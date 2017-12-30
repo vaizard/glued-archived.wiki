@@ -30,6 +30,14 @@ Glued's user interface is built by asking the database “what can this user do 
 - There is a "root" group which always has permission to do everything.
 - There are no primary and secondary groups; all group memberships are equal.
 
+## Actions
+
+- Actions refer to verb <act> in the "can <user> <act> on/to <object>" question.
+- Basic UNIX-style actions: _read_ , _write_, and _delete_.
+- Since actions are verbs, they are naturally also class methods within Glued. So, i.e., in the "event" app/datatype, user can (besides the basic three) also _join_ and _withdraw_. [TODO replace with better example]
+- Actions are stored in the database (table t_action), because they are involved in some of the queries. 
+- For actions, types matters. Some actions refer to tables, some to table rows, some to code. I.e. the _create_ action will never apply to a row, but always to a table. Actions applicable to an object/row have `t_action.c_apply_object` set to 1.
+
 ## Privileges
 
 We define
