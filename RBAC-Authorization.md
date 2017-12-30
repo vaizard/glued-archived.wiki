@@ -54,7 +54,7 @@ This denormalizes the RBAC data, having the most frequently fetched ones directl
 
 ## Actions
 
-- Actions refer to verb `<act>` in the `"can <user> <act> on/to <object>"` question.
+- Actions refer to verb {act} in the "can {user} {act} on/to {object}" question.
 - Basic UNIX-style actions: _read_ , _write_, and _delete_.
 - Since actions are verbs, they are naturally also class methods within Glued. So, i.e., in the _event_ app/datatype, user can (besides the basic three) also _join_ and _withdraw_. [ :warning: replace with better example]
 - Actions are stored in the database (table `t_action`), because they are involved in some of the queries. 
@@ -84,7 +84,7 @@ $statuses = array(
    "pending"     => 32
 );
 ```
-and stored along with each object in `t_foo.c_status` table as the respective number. The answer to the question which {action} is allowed on which {table} for which {status} is stored in `t_implemented_action`
+and stored along with each object in `t_foo.c_status` table as the respective number. The answer to the question "which {action} is allowed on which {table} for which {status}" is stored in `t_implemented_action`
 
 ```sql
 create table t_implemented_action (
