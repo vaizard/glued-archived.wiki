@@ -11,6 +11,26 @@ Glued's user interface is built by asking the database “what can this user do 
 - separation: Information what i.e. an "admin" user can in a script, or what groups have what privileges isn't stored in the code, but in the database. Instead, the **code asks for permission to do what it needs** (i.e. delete a message) and lets the privilege system decide. This is similar to keeping styling out of html and keeping it in css. We don't want any privileges in code, it makes changes to access rights very complicated with growing project size.
 - scalability: Complexity and speed should remain virtually constant, independent on database size.
 
+The whole RBAC is implemented with tables:
+
+- `t_action` (actions/api verbs definitions)
+- `t_authentication`
+- `t_implemented_action`
+- `t_privileges`
+- `t_users`
+
+and a generic way to construct all Glued's tables (with the exception of `t_action`) with mandatory columns:
+
+```
+create table t_foo (
+    c_uid             int not null auto_increment primary key,
+    c_owner           int not null default 1,
+    c_group           int not null default 1,
+    c_unixperms       int not null default 500,
+    c_status          int not null default 0,
+    -- data columns ...
+);
+```
 
 ## Glued RBAC's core features
 
