@@ -73,7 +73,7 @@ We define
   - Defined in t_.... :warning:
 - **code privileges** - actions outside the mysql (i.e. display menu link/return code on the target url)
 
-Furthermore, the system recognizes the **status of a row/object**, which allows (i.e. an _event_ object/row) have defined statuses (i.e. "unpublished", "published", "private", "public" and "cancelled") [:warning: better example]. From experience we found, that there is a limited number of statuses applicable to different apps. Therefore, statuses are hardcoded as powers of two [:warning: replace with current status array values]:
+Furthermore, the system recognizes the **status of a row/object**, which allows (i.e. an _event_ object/row) have defined statuses (i.e. "unpublished", "published", "private", "public" and "cancelled") [:warning: better example]. Experience shows, that there is a limited number of statuses applicable to different apps. Therefore, statuses are defined in code as powers of two [:warning: replace with current status array values]:
 
 ```php
 $statuses = array(
@@ -84,6 +84,8 @@ $statuses = array(
    "pending"     => 32
 );
 ```
+and stored along with each object in `t_foo.c_status` table as the respective number.
+
 
 ---
 
