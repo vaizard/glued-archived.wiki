@@ -32,6 +32,8 @@ create table t_foo (
 );
 ```
 
+This denormalizes the RBAC data, having the most frequently fetched ones directly in tables containing application data but ensuring a full featured system by using additional tables.
+
 ## Glued RBAC's core features
 
 - Users are defined individually.
