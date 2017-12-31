@@ -69,7 +69,7 @@ We use four types of privileges:
   - Basic read-write-delete privileges can be granted to the row's owner, to its group-owner, or 'others', just as in UNIX (`c_unixperms` column)
   - Privileges can also be granted on all rows in a given table. Not the row itself, not the table itself, but all rows in the table. (see _global privilege_)
   - Privileges can also be granted to an arbitrary group, which can be a different group than the object’s owner group. (:warning: how?)
-- **global privilege** - a single privilege relating to all rows in a table
+- **global privilege** - actions against all rows in a table granted by a single privilege
   - Example usage: officers ought to be able to view details on every user – details which might be hidden from other users.
   - Defined in `t_privilege`
 - **table privilege** - actions identified by table name (i.e. create/insert a new object/row)
@@ -101,6 +101,17 @@ create table t_implemented_action (
 
 Since an object/row might support a given action (such as "_delete_") in several statuses, the statuses are packed in bitwise. If an action is always valid for a given data type, then `c_status` is 0. So, a row with values [ 'event', 'delete', '18' ] would allow to delete events that are 'inactive', or 'canceled'.
 
+The `t_privilege` table's columns mean this:
+
+- `c_role`'s values can be
+  - _user_ (privilege is granted to a user, or in the case of an "object/row privilege", the object’s owner)
+  - _group_ (privilege is granted to a group, or in the case of an "object/row privilege", the object’s owner_group)
+  - _self_
+- `c_who` is needed if `c_role` is user or group, and holds the user or group ID to which the privilege is granted.
+- `c_action` is the action the privilege grants. This is always required.
+- `c_type` specifies whether the privilege is "object", "table", "global", or "code".
+- `c_related_table` holds the name of the table to which the privilege applies. This is always required, though in the case of a “self” privilege it’s redundant because a “self” privilege always applies to the t_user table.
+- `c_related_uid` stores the ID of the object to which the privilege applies, if it’s an object privilege. This has no meaning for table and global privileges, of course. This is also not used for self privileges, because by definition a self privilege has to apply to the user requesting permission to do something.
 
 
 ---
