@@ -62,20 +62,20 @@ This denormalizes the RBAC data, having the most frequently fetched ones directl
 
 ## Privileges and statuses
 
-We define
-
-I’ve now covered enough background to explain how my system represents privileges. There are three types of privileges:
+We use four types of privileges:
 
 - **object/row privilege** - actions identified by table name + row id (read, update, delete)
   - Every row is owned by both a user and a group (`c_owner`, `c_group` columns)
   - Basic read-write-delete privileges can be granted to the row's owner, to its group-owner, or 'others', just as in UNIX (`c_unixperms` column)
   - Privileges can also be granted on all rows in a given table. Not the row itself, not the table itself, but all rows in the table. (see _global privilege_)
   - Privileges can also be granted to an arbitrary group, which can be a different group than the object’s owner group. (:warning: how?)
+- **global privilege** - a single privilege relating to all rows in a table
+  - Example usage: officers ought to be able to view details on every user – details which might be hidden from other users.
+  - Defined in `t_privilege`
 - **table privilege** - actions identified by table name (i.e. create/insert a new object/row)
-  - Defined in t_.... :warning:
-- **global privileges (all rows in a talbe)**: 
-  - Example usage: officers ought to be able to view details on every user – details which might be hidden from other users. A single global privilege in the ACL can grant this.
-- **Code privileges** - actions outside the database (i.e. display menu link/return code on the target url)
+  - Defined in `t_privilege`
+- **code privilege** - actions outside the database (i.e. display menu link/return code on the target url)
+  - Defined in `t_privilege`
 
 Furthermore, the system recognizes the **status of a row/object**, which allows (i.e. an _event_ object/row) have defined statuses (i.e. "unpublished", "published", "private", "public" and "cancelled") [:warning: better example]. Experience shows, that there is a limited number of statuses applicable to different apps. Therefore, statuses are defined in code as powers of two, packed bitwise [:warning: replace with current status array values]:
 
