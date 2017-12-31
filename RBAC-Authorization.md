@@ -14,10 +14,11 @@ Glued's user interface is built by asking the database “what can this user do 
 The whole RBAC is implemented with tables:
 
 - `t_action` (actions/api verbs definitions)
-- `t_authentication`
-- `t_implemented_action`
-- `t_privileges`
-- `t_users`
+- `t_authentication` (stores user passwords and other access credentials)
+  - :warning: c_uid, c_user_id, c_type, c_username, c_pasword, c_domain, c_limits, c_status)
+- `t_implemented_action` (stores what actions are allowed in case of a status of an object)
+- `t_privileges` (gives privileges)
+- `t_users` (lists users)
 
 and a generic way to construct all Glued's tables (with the exception of `t_action`) with mandatory columns:
 
