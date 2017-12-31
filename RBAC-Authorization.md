@@ -110,8 +110,10 @@ The `t_privilege` table's columns mean this:
 - `c_who` is needed if `c_role` is user or group, and holds the user or group ID to which the privilege is granted.
 - `c_action` is the action the privilege grants. This is always required.
 - `c_type` specifies whether the privilege is "object", "table", "global", or "code".
+- `c_neg` specifies whether the privilege is negative (i.e. for privileges such as "all friends except John")
 - `c_related_table` holds the name of the table to which the privilege applies. This is always required, though in the case of a “self” privilege it’s redundant because a “self” privilege always applies to the t_user table.
 - `c_related_uid` stores the ID of the object to which the privilege applies, if it’s an object privilege. This has no meaning for table and global privileges, of course. This is also not used for self privileges, because by definition a self privilege has to apply to the user requesting permission to do something.
+- `c_protected` is set if the privilege is a sane default that you don't want to mess with. Useful for resetting all privileges to default.
 
 
 ---
