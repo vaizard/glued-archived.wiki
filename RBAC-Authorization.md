@@ -144,8 +144,9 @@ To determine whether a user can take an action you need
 
 Storing permissions in `t_privileges` is straightforward with _user|group|self_ roles. But how does Glued handle i.e. _supervisor_ role's rights? What's the `t_privileges` entry and where is the user-supervisor assignment?
 
-- The t_privileges entry is defined by `c_role = "supervisor"` and `t_privileges.c_who = NULL`
-- The user-role-object assignment is stored directly in the relevant json object as an embedded `roles` object consisting of named arrays (array name is the role name, array values are user-ids), for example
+- A t_privileges entry is defined by `c_role = "supervisor"` and `t_privileges.c_who = NULL`
+- In case of a user-role relation (role relates to whole tables, not so much to objects), we usually define this relation with the help of a system group.
+- In case of a user-role-object relation, we store the assignment directly in the relevant json object as an embedded `roles` object consisting of named arrays (array name is the role name, array values are user-ids), for example
 
 ```json
 "roles": {
@@ -155,3 +156,19 @@ Storing permissions in `t_privileges` is straightforward with _user|group|self_ 
 	"some-other-role": [1]
 }
 ```
+
+
+Helper tables:
+
+Glued uses `t_implemented_roles` to store which roles to show in RBAC forms in relation to which tables (valid tables are stored in a json object). This makes the user interface less cluttered (irrelevant roles are not offered at all).
+
+```
+CREATE TABLE `t_implemented_roles` (
+  `c_uid` int(11) NOT NULL,
+  `c_role` varchar(50) NOT NULL,
+  `c_tables` json DEFAULT NULL,
+  `c_description` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+
+Statuses are properties of an object. Applying status privileges prevents senseless actions. I.e., the root user has always the privilege to unpublish an event. But an already unpublished event can't be unpublished more. Status-related privileges are preconfigured by developers, any change to them will usually result in explosions and tragedy.
