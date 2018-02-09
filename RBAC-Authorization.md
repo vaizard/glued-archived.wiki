@@ -140,3 +140,19 @@ To determine whether a user can take an action you need
     The type and identity of the thing in question. Since this article deals only with objects, you need to know the table it lives in, and its c_uid.
     The desired action (read, write, delete).
 
+### Examples
+
+Storing permissions in `t_privileges` is straightforward with _user|group|self_ roles. But how does Glued handle i.e. _supervisor_ role's rights? What's the `t_privileges` entry and where is the user-supervisor assignment?
+
+- The t_privileges entry is defined by `c_role = "supervisor"` and `t_privileges.c_who = NULL`
+- The user-role-object assignment is stored directly in the relevant json object as an embedded array assuming a standardized form:  .
+
+```json
+ "roles": [ "role-name1": [$userid1, $userid2, ...], "role-name2": [$userid1, $userid3, ...] ]
+```
+
+Rewritten as an example:
+
+```json
+ "roles": [ "creator": [23], "participant": [23,434,333,223,11], "supervisor": [40,12] ]
+```
