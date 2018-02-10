@@ -93,12 +93,16 @@ and stored along with each object in `t_foo.c_status` table as the respective nu
 
 ```sql
 create table t_implemented_action (
+    c_id              int(11)         not null,
     c_table           varchar(100)    not null,
     c_action          varchar(100)    not null,
     c_status          int             not null default 0, 
+    c_abac            json            default null
     primary key (c_table, c_action)
 );
 ```
+
+⚠️ Do we really need c_id?
 
 Since an object/row might support a given action (such as "_delete_") in several statuses, the statuses are packed in bitwise. If an action is always valid for a given data type, then `c_status` is 0. So, a row with values [ 'event', 'delete', '18' ] would allow to delete events that are 'inactive', or 'canceled'.
 
@@ -157,6 +161,8 @@ Storing permissions in `t_privileges` is straightforward with _user|group|self_ 
 }
 ```
 
+Let's try a different example. If we were to reimplement Facebook on top of Glued, we'd have in the simplest case t_profiles and t_posts tables. The t_profiles' json column would store all "about me" information, as well as relationships to other users (i.e. information about who is my friend), as always in the roles object: `"roles": { "friend": [1,33,44,53] }`. Assuming users can post on our wall publicly, or only so that their friends see the post, when serving from the t_posts, a lookup needs to be done to the t_profiles.c_json.roles.friends array.
+
 ---
 
 Helper tables:
@@ -200,3 +206,18 @@ Since each file is inherently bound to a component (`c_inherit_table`) and an ob
 - :warning: describe user/team/team-of-teams files
 - :warning: remove c_path and use only c_inherit_table?
 - :warning: describe exceptions from inheritance (neg. permissions)
+
+---
+
+negative roles only for users, not groups or roles
+
+---
+
+⚠️ jak to dopadlo?
+
+- pokud nemam zakazano, mohu mit povoleno. pokud jsem mezi uzivateli nebo aspon v jedne ze skupin, ktere mohou, mam to. pokud jde o self roli, mam to. pokud jde o spesl role jako creator, friend, friend of friends, neobjede se to bez dalsiho cteni.
+   - zde jsou 4 moznosti jak toto implementovat.
+     a) vsechno mit v megajoinu. to povazuju za extrem.
+     b) napsat funkci, ktera generuje sql dotaz (ktera ten megajoin napise za tebe). protoze jsem vznesl pozadavek na standardizaci zapisu roli do json stringu tak, aby byly vzdy v { "data": { ... , ... , "roles": { "creator": [2], "friend": [33,3331,12]  }}}, lze toto nejak rozumne automatizovat.
+    c) napises stored procedure, ktera bude vracet zda jsi v dane roli binarni hodnotu .. to je alternativa bodu b
+    d) vratis seznam roli ktere mohou a pak udelas queries jestli jsi v nich separatne, coz je vlastne to same co b) jen vic lame.
