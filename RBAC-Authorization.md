@@ -163,6 +163,9 @@ Storing permissions in `t_privileges` is straightforward with _user|group|self_ 
 
 Let's try a different example. If we were to reimplement Facebook on top of Glued, we'd have in the simplest case t_profiles and t_posts tables. The t_profiles' json column would store all "about me" information, as well as relationships to other users (i.e. information about who is my friend), as always in the roles object: `"roles": { "friend": [1,33,44,53] }`. Assuming users can post on our wall publicly, or only so that their friends see the post, when serving from the t_posts, a lookup needs to be done to the t_profiles.c_json.roles.friends array.
 
+⚠️ There should be a hardcoded array linking ["role","table-with-json"] pairs. The table-with-json is the place where to request role data (i.e. in t_profiles for t_posts data). In cases when role is the same for different tables (i.e. creator role for t_events and t_issue), ["role","_SELF_"] was suggested, but is problably still problematic for cases when we need to know which creator is meant.
+⚠️ There should be a hardcoded array with tables that permissions are applied to. For form generation?
+
 ---
 
 Helper tables:
