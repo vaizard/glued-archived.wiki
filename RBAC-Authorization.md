@@ -157,6 +157,7 @@ Storing permissions in `t_privileges` is straightforward with _user|group|self_ 
 }
 ```
 
+---
 
 Helper tables:
 
@@ -171,4 +172,31 @@ CREATE TABLE `t_implemented_roles` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
+---
+
 Statuses are properties of an object. Applying status privileges prevents senseless actions. I.e., the root user has always the privilege to unpublish an event. But an already unpublished event can't be unpublished more. Status-related privileges are preconfigured by developers, any change to them will usually result in explosions and tragedy.
+
+---
+
+Permissions inheritance. Glued's RBAC implementation doesn't use inheritance to prevent complexity. The exception to this rule is the _Stor_ component, which is Glued's CAS storage common to all other components. Stor uses two tables `t_stor_links` and `t_stor_objects`, with respect to permissions, only `t_stor_links` is relevant:
+
+```sql
+CREATE TABLE `t_stor_links` (
+  `c_uid` int(10) UNSIGNED NOT NULL,
+  `c_owner` int(10) UNSIGNED NOT NULL DEFAULT '1',
+  `c_unixperms` int(10) UNSIGNED NOT NULL DEFAULT '500',
+  `c_status` int(10) UNSIGNED NOT NULL DEFAULT '0',
+  `c_sha512` char(128) NOT NULL,
+  `c_path` varchar(100) NOT NULL,
+  `c_filename` varchar(255) NOT NULL,
+  `c_inherit_table` varchar(50) DEFAULT NULL,
+  `c_inherit_object` int(11) NOT NULL DEFAULT '0'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+
+Since each file is inherently bound to a component (`c_inherit_table`) and an object (`c_inherit_object`), permissions to files are inherited from them. The same users who get to read a specific object (i.e. the event "My Birthday Party"), get to read files associated with this object.
+
+- :warning: explain owner, unixperms, status
+- :warning: describe user/team/team-of-teams files
+- :warning: remove c_path and use only c_inherit_table?
+- :warning: describe exceptions from inheritance (neg. permissions)
