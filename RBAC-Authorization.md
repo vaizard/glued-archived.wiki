@@ -213,6 +213,10 @@ negative roles only for users, not groups or roles
 
 ---
 
+**What does `t_implemented_action.c_abac` do?** This json column is meant to store [ABAC rules](https://en.wikipedia.org/wiki/Attribute-based_access_control), allowing the RBAC system to act upon external conditions. I.e. if glued will have to implement rules such as "read permission applies only to US IP addresses between 10 p.m. and 6 p.m., otherwiser read is forbidden", those rules will be stored in the c_abac.
+
+---
+
 ⚠️ jak to dopadlo?
 
 - pokud nemam zakazano, mohu mit povoleno. pokud jsem mezi uzivateli nebo aspon v jedne ze skupin, ktere mohou, mam to. pokud jde o self roli, mam to. pokud jde o spesl role jako creator, friend, friend of friends, neobjede se to bez dalsiho cteni.
