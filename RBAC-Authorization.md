@@ -82,11 +82,9 @@ Furthermore, the system recognizes the **status of a row/object**, which allows 
 
 ```php
 $statuses = array(
-   "deleted"     => 1,
-   "inactive"    => 2,
-   "active"      => 4,
-   "cancelled"   => 16,
-   "pending"     => 32
+   "open/closed"     => 1,
+   "published/unpublished"    => 2,
+   "available/unavailable"      => 4,
 );
 ```
 and stored along with each object in `t_foo.c_status` table as the respective number. The answer to the question "which {action} is allowed on which {table} for which {status}" is stored in `t_implemented_action`
@@ -210,6 +208,12 @@ Since each file is inherently bound to a component (`c_inherit_table`) and an ob
 - :warning: remove c_path and use only c_inherit_table?
 - :warning: describe exceptions from inheritance (neg. permissions)
 
+- Listing and reading files is allowed to anyone with read access on the object which's permissions are inherited.
+- Renaming, updating and copying files is allowed to anyone with write access on the object which's permissions are inherited.
+- Deleting files is allowed to anyone with write access on the object which's permissions are inherited.
+
+
+
 ---
 
 negative roles only for users, not groups or roles
@@ -228,3 +232,7 @@ negative roles only for users, not groups or roles
      b) napsat funkci, ktera generuje sql dotaz (ktera ten megajoin napise za tebe). protoze jsem vznesl pozadavek na standardizaci zapisu roli do json stringu tak, aby byly vzdy v { "data": { ... , ... , "roles": { "creator": [2], "friend": [33,3331,12]  }}}, lze toto nejak rozumne automatizovat.
     c) napises stored procedure, ktera bude vracet zda jsi v dane roli binarni hodnotu .. to je alternativa bodu b
     d) vratis seznam roli ktere mohou a pak udelas queries jestli jsi v nich separatne, coz je vlastne to same co b) jen vic lame.
+
+---
+
+Root middleware is a quick workaround architected against the sense and logic of the whole RBAC authorization. Its a temporary piece of code logic granting privileges to root outside the RBAC system and will be removed soon.
