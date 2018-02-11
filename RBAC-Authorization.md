@@ -70,10 +70,10 @@ We use four types of privileges:
   - Basic read-write-delete privileges can be granted to the row's owner, to its group-owner, or 'others', just as in UNIX (`c_unixperms` column)
   - Privileges can also be granted on all rows in a given table. Not the row itself, not the table itself, but all rows in the table. (see _global privilege_)
   - Privileges can also be granted to an arbitrary group, which can be a different group than the object’s owner group. (:warning: how?)
-- **global privilege** - actions against all rows in a table (meaning a `select * from table` as well as any conditioned `select * from table where ...`) granted by a single privilege.
+- **global privilege** - actions against any row in a table granted by a single privilege.
   - Example usage: officers ought to be able to view details on every user – details which might be hidden from other users.
   - Defined in `t_privilege`
-- **table privilege** - actions identified by table name (i.e. create/insert a new object/row)
+- **table privilege** - actions identified by table name (i.e. create/insert a new object/row). A table level read privilege would be i.e. a "list" privilege, allowing to list all events.
   - Defined in `t_privilege`
 - **code privilege** - actions outside the database (i.e. display menu link/return code on the target url)
   - Defined in `t_privilege`
