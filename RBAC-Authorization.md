@@ -236,3 +236,10 @@ negative roles only for users, not groups or roles
 ---
 
 Root middleware is a quick workaround architected against the sense and logic of the whole RBAC authorization. Its a temporary piece of code logic granting privileges to root outside the RBAC system and will be removed soon.
+
+---
+
+What is the difference between `read global` and `read table` privileges, if any? The difference can be defined somewhat arbitrarily (implementation dependent), so we eventually decided to stick to the definition that XARPB used to avoid confusion. So as of current, the difference is logic based:
+
+- global "read" applies to all rows in a given table.
+- table "read" isn't  defined, but a table "list" is, equivalent to the executable bit on a directory in UNIX.
