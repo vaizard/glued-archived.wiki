@@ -244,4 +244,4 @@ What is the difference between `read global` and `read table` privileges, if any
 - global "read" applies to all rows in a given table.
 - table "read" we didn't define yet, but a table "list" is, equivalent to the executable bit on a directory in UNIX.
 
-We don't really buy the executable bit as a good comparison, so we'll just avoid table read permission unless we have a good idea how to use it.
+We don't really buy the executable bit as a good comparison, so we'll just avoid table read permission unless we have a good idea how to use it. We'll be using the list, write, delete tables privileges for sure.  Preventing listing hidden/private items will be done with the use of either negative privileges or a "don't list" status flag.
