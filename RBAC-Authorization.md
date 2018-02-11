@@ -239,7 +239,9 @@ Root middleware is a quick workaround architected against the sense and logic of
 
 ---
 
-What is the difference between `read global` and `read table` privileges, if any? The difference can be defined somewhat arbitrarily (implementation dependent), so we eventually decided to stick to the definition that XARPB used to avoid confusion. So as of current, the difference is logic based:
+What is the difference between `read global` and `read table` privileges, if any? The difference can be defined somewhat arbitrarily (implementation dependent), so we eventually decided to stick to the definition that XARPB used to avoid confusion. So as of current, the difference is logic based on the following example given by XARPB:
 
 - global "read" applies to all rows in a given table.
-- table "read" isn't  defined, but a table "list" is, equivalent to the executable bit on a directory in UNIX.
+- table "read" we didn't define yet, but a table "list" is, equivalent to the executable bit on a directory in UNIX.
+
+We don't really buy the executable bit as a good comparison, so we'll just avoid table read permission unless we have a good idea how to use it.
