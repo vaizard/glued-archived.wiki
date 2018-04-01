@@ -48,3 +48,25 @@ co to je?   picture - Profile picture
 log         roles - List of profiles having roles on the event. Requires an access token of an Admin of the Event
 report      feed - The feed of posts (including status updates) and links published to this event's wall.
 ```
+
+Storage example (might change slightly)
+
+```json
+{
+"data":
+    "pixel": [
+        {
+          "class":"event",
+          "...":"...",
+          "fbevents": [
+              {
+                  "data":
+                      {
+                         "uid":"facebook-id-of-the-event",
+                         "...":"..."
+                      }
+                  "access-token":"t+czJ5Ej2PXT1ncltASZOVsmiUJR2E8vMK"
+              }
+        }
+    ]
+}
