@@ -49,7 +49,7 @@ log         roles - List of profiles having roles on the event. Requires an acce
 report      feed - The feed of posts (including status updates) and links published to this event's wall.
 ```
 
-Storage example of a timepixel. This might work if all fb events share the same access token (they probably wont). So here we'll have to either store with each fbevent data its own access token (i.e. by putting the access token within data.fbevents.data), or by insisting, that each timepixel can have only a single fb event (Seems reasonable but on the user interface, this would still require the possibility to add multiple fb events. If more then 1 fb events would be added, a timepixel would have to split into subpixels, each having a unique fb event). We might also force one main fb event but allow additional sub fbevents, which might be used just to get the bigger picture (my hunch feels good with this sofar)
+Storage example of a timepixel. This might work if all fb events share the same access token (they probably wont). So here we'll have to either store with each fbevent data its own access token (i.e. by putting the access token within data.fbevents.data), or by insisting, that each timepixel can have only a single fb event (Seems reasonable but on the user interface, this would still require the possibility to add multiple fb events. If more then 1 fb events would be added, a timepixel would have to split into subpixels, each having a unique fb event). We might also force one main fb event but allow additional sub fbevents, which might be used just to get the bigger picture (my hunch feels good with this sofar - if we'd go this way, we'd have to add a flag to the data array item identifying the main event)
 
 ```json
 {
