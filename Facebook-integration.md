@@ -54,7 +54,7 @@ Storage example of a timepixel. This might work if all fb events share the same 
 ```json
 {
 	"data": {
-		"class": "event",
+		"classification": "event",
 		"...": "...",
 		"fbevents": {
 			"data": [{
